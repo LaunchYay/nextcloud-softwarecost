@@ -1,0 +1,32 @@
+name: test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  nextcloud:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nextcloud: ['33', '34', '35']
+    steps:
+      - uses: actions/checkout@v4
+      - name: a fresh Nextcloud
+        run: |
+          docker run -d --name nc -p 8080:80 -e SQLITE_DATABASE=nc -e NEXTCLOUD_ADMIN_USER=admin -e NEXTCLOUD_ADMIN_PASSWORD=only-for-this-test-1 nextcloud:${{ matrix.nextcloud }}-apache
+          for i in $(seq 60); do docker exec -u www-data nc php occ status 2>/dev/null | grep -q 'installed: true' && break; sleep 3; done
+          docker exec nc mkdir -p custom_apps/softwarecost
+          docker cp appinfo nc:/var/www/html/custom_apps/softwarecost/; docker cp lib nc:/var/www/html/custom_apps/softwarecost/; docker cp img nc:/var/www/html/custom_apps/softwarecost/
+          docker exec nc chown -R www-data custom_apps
+          docker exec -u www-data nc php occ app:enable softwarecost
+          docker exec -u www-data nc php occ app:disable firstrunwizard
+      - run: python3 tests/api.py http://localhost:8080 admin only-for-this-test-1
+      - name: the Smart Picker in Text
+        run: |
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+          python3 tests/look.py http://localhost:8080 admin only-for-this-test-1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'shots-${{ matrix.nextcloud }}', path: shots }
+      - if: always()
+        run: docker exec nc sh -c "grep softwarecost data/nextcloud.log | tail -20" || true
