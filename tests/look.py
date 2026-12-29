@@ -15,7 +15,8 @@ with sync_playwright() as pw:
         for _ in range(3): p.keyboard.press("Escape"); p.wait_for_timeout(500)
         p.goto(at + "/apps/files/files"); p.wait_for_timeout(6000); p.keyboard.press("Escape"); shot("files")
         p.locator('[data-cy-files-list-row-name="Bookings.md"] [data-cy-files-list-row-name-link]').click()
-        e = p.locator(".ProseMirror[contenteditable=true]").first; e.wait_for(); p.wait_for_timeout(3000)
+        p.wait_for_timeout(8000)  # the file list has an editor of its own (Readme.md), so take the one in the viewer
+        e = p.locator(".ProseMirror[contenteditable=true]").filter(has_text="Which tool for our bookings").last; e.wait_for()
         for tool in ("calendly", "acuity"):
             e.click(); p.keyboard.press("Control+End"); p.keyboard.press("Enter"); p.keyboard.type("/software", delay=120); p.wait_for_timeout(2500); shot("slash")
             p.keyboard.press("Enter"); p.wait_for_timeout(2500); shot("picker")
