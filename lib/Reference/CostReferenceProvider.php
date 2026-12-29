@@ -62,7 +62,7 @@ class CostReferenceProvider extends ADiscoverableReferenceProvider implements IS
 			$host = is_string($seen['page'] ?? null) ? parse_url($seen['page'], PHP_URL_HOST) : null;
 			$day = is_string($seen['seen'] ?? null) ? strtotime($seen['seen']) : false;
 			if ($host && $day) {
-				$parts[] = $this->l->t('price from %1$s, seen %2$s', [$host, $this->dates->formatDate($day, 'medium')]);
+				$parts[] = $this->l->t('%1$s, seen %2$s', [$host, $this->dates->formatDate($day, 'medium')]);
 				break;
 			}
 		}
@@ -70,7 +70,6 @@ class CostReferenceProvider extends ADiscoverableReferenceProvider implements IS
 		$card = new Reference($referenceText);
 		$card->setTitle($answer['name'] . ': ' . $costs['says']);
 		$card->setDescription(implode(' · ', $parts));
-		$card->setImageUrl($this->getIconUrl());
 		$card->setUrl($referenceText);
 
 		return $card;
