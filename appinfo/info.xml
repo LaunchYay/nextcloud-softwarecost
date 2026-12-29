@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>softwarecost</id>
+	<name>Software Cost</name>
+	<summary>What an online tool costs for your number of people, in the Smart Picker</summary>
+	<description><![CDATA[
+Your team weighs one online tool against another in a note, a chat or a card. This app puts the price for your number of people right there, with the maker's page and the day on which the price was seen.
+
+- Type `/` in Text, Talk, Deck or Mail, choose **Software cost**, and type a tool with a number of people: `calendly 12`.
+- A link to a tool's page at [Skip The Rest](https://skiptherest.com) turns into the same card, also when a colleague pastes it.
+- Leave the number out and you can choose between 5, 10 and 25 people.
+
+**What it sends**
+
+The search itself stays on your server: it looks in a list of tools that your server fetches once a week. Only when a card is shown, your server asks the free API of [Skip The Rest](https://skiptherest.com/api) for that one tool and that number of people. It sends no name, no address of your Nextcloud and nothing of what people type. No key, no account.
+
+The prices are for small teams that buy online. A tool that gives its price only on request has none here.
+]]></description>
+	<version>1.0.0</version>
+	<licence>MIT</licence>
+	<author homepage="https://skiptherest.com">Skip The Rest</author>
+	<namespace>SoftwareCost</namespace>
+	<documentation>
+		<user>https://skiptherest.com/api</user>
+	</documentation>
+	<category>office</category>
+	<category>integration</category>
+	<website>https://skiptherest.com</website>
+	<bugs>https://github.com/LaunchYay/nextcloud-softwarecost/issues</bugs>
+	<repository type="git">https://github.com/LaunchYay/nextcloud-softwarecost.git</repository>
+	<dependencies>
+		<nextcloud min-version="33" max-version="35"/>
+	</dependencies>
+</info>
