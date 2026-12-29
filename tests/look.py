@@ -21,7 +21,7 @@ with sync_playwright() as pw:
             e.click(); p.keyboard.press("Control+End"); p.keyboard.press("Enter"); p.keyboard.type("/software", delay=120); p.wait_for_timeout(2500); shot("slash")
             p.keyboard.press("Enter"); p.wait_for_timeout(2500); shot("picker")
             p.keyboard.type(tool + " 12", delay=90); p.wait_for_timeout(5000); shot("typed")
-            p.keyboard.press("Enter"); p.wait_for_timeout(6000); shot("card")
+            p.get_by_role("option").first.click(); p.wait_for_timeout(6000); shot("card")
         assert "Calendly: " in p.content(), "no card"
         print("the card stands in the text")
     except Exception as x:
