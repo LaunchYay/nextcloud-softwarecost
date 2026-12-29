@@ -28,6 +28,8 @@ The prices are for small teams that buy online. A tool that gives its price only
 	<website>https://skiptherest.com</website>
 	<bugs>https://github.com/LaunchYay/nextcloud-softwarecost/issues</bugs>
 	<repository type="git">https://github.com/LaunchYay/nextcloud-softwarecost.git</repository>
+	<screenshot small-thumbnail="https://raw.githubusercontent.com/LaunchYay/nextcloud-softwarecost/main/screenshots/small.png">https://raw.githubusercontent.com/LaunchYay/nextcloud-softwarecost/main/screenshots/cards.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/LaunchYay/nextcloud-softwarecost/main/screenshots/picker.png</screenshot>
 	<dependencies>
 		<nextcloud min-version="33" max-version="35"/>
 	</dependencies>
